@@ -1,7 +1,8 @@
 from django.urls import path
-from .views import expense_list, delete_expense
+from .views import expense_list, expense_detail
 
 urlpatterns = [
     path('expenses/', expense_list),
-    path('expenses/<int:id>/', delete_expense),
+    path('expenses/<int:id>/', expense_detail),
 ]
+
