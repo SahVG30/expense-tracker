@@ -18,3 +18,13 @@ def expense_list(request):
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+    
+@api_view(['DELETE'])
+def delete_expense(request, id):
+    try:
+        expense = Expense.objects.get(id=id)
+        expense.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    except Expense.DoesNotExist:
+        return Response(status=status.HTTP_404_NOT_FOUND)
